@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Calculator</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container{
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            width: 350px;
+            text-align: center;
+        }
+
+        h1{
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        input{
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+
+        .btn-group{
+            margin-top: 20px;
+        }
+
+        button{
+            width: 60px;
+            height: 45px;
+            border: none;
+            border-radius: 8px;
+            margin: 5px;
+            font-size: 18px;
+            cursor: pointer;
+            color: white;
+        }
+
+        .add{
+            background-color: #28a745;
+        }
+
+        .sub{
+            background-color: #dc3545;
+        }
+
+        .mul{
+            background-color: #007bff;
+        }
+
+        .div{
+            background-color: #ff9800;
+        }
+
+        button:hover{
+            opacity: 0.85;
+        }
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Calculator</h1>
+
+    <form method="get">
+
+        <input type="number"
+               placeholder="Enter Number 1"
+               required
+               name="number1"/>
+
+        <input type="number"
+               placeholder="Enter Number 2"
+               required
+               name="number2"/>
+
+        <div class="btn-group">
+            <button class="add"
+                    th:formaction="@{/Calculation/add}">
+                +
+            </button>
+
+            <button class="sub"
+                    th:formaction="@{/Calculation/subtract}">
+                -
+            </button>
+
+            <button class="mul"
+                    th:formaction="@{/Calculation/multiply}">
+                ×
+            </button>
+
+            <button class="div"
+                    th:formaction="@{/Calculation/divide}">
+                ÷
+            </button>
+        </div>
+
+    </form>
+
+</div>
+
+</body>
+</html>
